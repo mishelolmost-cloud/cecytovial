@@ -7,7 +7,6 @@
   <title>CECyTVial | Seguridad vial</title>
   <link rel="stylesheet" href="css/estilos.css">
   <style>
-    /* Contenedor ajustado exactamente al tamaño de la imagen del logo */
     .hero-main-layout {
       display: grid;
       grid-template-columns: 1.25fr 0.75fr;
@@ -47,7 +46,6 @@
       }
     }
 
-    /* Estilos complementarios para el panel CRUD y enlaces de referencia */
     .crud-panel {
       margin-top: 2rem;
       background: #ffffff;
@@ -209,7 +207,6 @@
         </div>
       </div>
 
-      <!-- Contenedor ajustado exactamente a la imagen del logo -->
       <div class="hero-logo-slot" id="logoSlot">
         <img src="logo-cecytvial.jpg" alt="Logo del proyecto CECyTVial" class="hero-logo-img">
       </div>
@@ -219,7 +216,6 @@
   </header>
 
   <main>
-    <!-- Municipio de Villa Victoria -->
     <section class="section intro-grid" id="villa-victoria">
       <div>
         <p class="eyebrow">Nuestra comunidad</p>
@@ -324,7 +320,6 @@
         <p>Consulta información oficial, revisa portales del Estado de México y gestiona registros de infracciones desde el panel administrativo.</p>
       </div>
 
-      <!-- Enlaces oficiales a Reglamento y Portal de Pagos / Consulta del Estado de México -->
       <div class="notice">
         <strong>Enlaces oficiales de consulta y pago (Estado de México):</strong>
         <ul class="ref-links-list">
@@ -340,7 +335,6 @@
         <article class="fine-card"><div class="fine-top fine-red">Muy graves</div><h3>Conductas de alto peligro</h3><p>Pueden tener consecuencias importantes de acuerdo con la legislación vigente.</p><p class="fine-example">Ejemplo ilustrativo: conducir bajo efectos de alcohol o ignorar una indicación que pone en riesgo vidas.</p></article>
       </div>
 
-      <!-- Panel Administrador + CRUD de Multas -->
       <div class="crud-panel" id="adminCrudPanel">
         <div class="crud-header">
           <div>
@@ -354,7 +348,6 @@
           </div>
         </div>
 
-        <!-- Formulario Insertar / Modificar (CREATE / UPDATE) -->
         <form id="multaForm" class="crud-form">
           <input type="hidden" id="multaId" name="id">
 
@@ -411,7 +404,6 @@
           </div>
         </form>
 
-        <!-- Barra de Consulta / Búsqueda (READ / FILTER) -->
         <div class="crud-filter-bar">
           <div class="crud-filter-inputs">
             <input type="search" id="buscarMatricula" placeholder="Consultar por matrícula o infracción...">
@@ -425,7 +417,6 @@
           <p id="crudFeedback" class="small-note crud-feedback" aria-live="polite"></p>
         </div>
 
-        <!-- Tabla de Multas -->
         <div class="crud-table-wrap">
           <table id="tablaMultas" class="crud-table">
             <thead>
@@ -450,7 +441,6 @@
       </div>
     </section>
 
-    <!-- SECCIÓN: CAMPAÑA DE CONCIENTIZACIÓN VIAL -->
     <section class="section" id="campana">
       <div class="section-heading">
         <p class="eyebrow">06 · Nuestra Campaña</p>
@@ -484,7 +474,6 @@
       </div>
     </section>
 
-    <!-- SECCIÓN DE EVIDENCIAS DEL EQUIPO -->
     <section class="section section-soft" id="evidencias">
       <div class="section-heading">
         <p class="eyebrow">07 · Galería de Evidencias</p>
@@ -526,7 +515,6 @@
       </div>
     </section>
 
-    <!-- CHATBOT VIAL CON 50 PREGUNTAS -->
     <section class="section" id="chatbot">
       <div class="section-heading">
         <p class="eyebrow">08 · Chatbot vial</p>
@@ -638,7 +626,6 @@
       </form>
     </section>
 
-    <!-- SECCIÓN DE JUEGO DE MEMORAMA -->
     <section class="section section-soft" id="memorama">
       <div class="section-heading">
         <p class="eyebrow">11 · Opción extra: juego interactivo</p>
@@ -653,9 +640,7 @@
           <button id="memory-restart" class="btn btn-outline">Reiniciar juego</button>
         </div>
 
-        <div class="memory-grid" id="memory-grid">
-          <!-- Las tarjetas se generan dinámicamente con JavaScript -->
-        </div>
+        <div class="memory-grid" id="memory-grid"></div>
 
         <p id="memory-win-message" class="memory-win-message" aria-live="polite"></p>
       </div>
