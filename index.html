@@ -5,321 +5,175 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="CECyTVial: aprende sobre señalamientos, reglamento vial, semáforos y seguridad en el camino.">
   <title>CECyTVial | Seguridad vial</title>
+  <link rel="stylesheet" href="css/estilos.css">
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
-
-    :root {
-      --navy: #12243a;
-      --blue: #1f5b99;
-      --blue2: #2d7dc0;
-      --sky: #eaf4fc;
-      --yellow: #f7c948;
-      --red: #e64c4c;
-      --green: #20a875;
-      --ink: #172638;
-      --muted: #617184;
-      --paper: #fff;
-      --soft: #f4f7fb;
-      --line: #e0e7ef;
-      --radius: 20px;
-      --shadow: 0 14px 38px rgba(17,42,68,.09);
+    /* Contenedor ajustado exactamente al tamaño de la imagen del logo */
+    .hero-main-layout {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      align-items: center;
+      gap: 2rem;
     }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 85px; }
-    body { margin: 0; font-family: 'DM Sans', Arial, sans-serif; color: var(--ink); line-height: 1.65; }
-
-    h1, h2, h3 { font-family: Manrope, 'DM Sans', sans-serif; line-height: 1.18; margin: 0 0 16px; }
-    h1 { font-size: clamp(2.5rem, 5vw, 4.7rem); letter-spacing: -.05em; max-width: 750px; }
-    h2 { font-size: clamp(2rem, 3vw, 3rem); letter-spacing: -.035em; }
-    h3 { font-size: 1.18rem; }
-    p { margin: 0 0 15px; color: var(--muted); }
-    a { color: inherit; text-decoration: none; }
-
-    .hero {
-      background: radial-gradient(circle at 85% 28%, rgba(55,127,190,.35), transparent 28%), linear-gradient(125deg, #0e1e32, #173d62 68%, #1c5687);
-      color: white;
-      min-height: 680px;
+    .hero-logo-slot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: fit-content;
+      height: fit-content;
+      padding: 0.4rem;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1.5px dashed rgba(255, 255, 255, 0.35);
+      backdrop-filter: blur(4px);
       position: relative;
-      overflow: hidden;
+      z-index: 2;
+      justify-self: center;
+    }
+    .hero-logo-img {
+      display: block;
+      width: auto;
+      height: auto;
+      max-width: 240px;
+      max-height: 200px;
+      object-fit: contain;
+      border-radius: 10px;
+    }
+    @media (max-width: 900px) {
+      .hero-main-layout {
+        grid-template-columns: 1fr;
+      }
+      .hero-logo-slot {
+        margin: 0 auto;
+      }
     }
 
-    .navbar {
-      max-width: 1200px;
-      margin: auto;
-      padding: 22px 28px;
+    /* Estilos complementarios para el panel CRUD y enlaces de referencia */
+    .crud-panel {
+      margin-top: 2rem;
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 1.5rem;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      border: 1px solid #e2e8f0;
+    }
+    .crud-header {
       display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .crud-controls {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .crud-form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 1.25rem;
+    }
+    .crud-field label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+      font-size: 0.9rem;
+    }
+    .crud-field input,
+    .crud-field select,
+    .crud-filter-bar input,
+    .crud-filter-bar select {
+      width: 100%;
+      padding: 0.55rem 0.7rem;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      font-size: 0.92rem;
+      background: #fff;
+    }
+    .crud-actions-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .crud-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
-      position: relative;
-      z-index: 3;
-    }
-
-    .brand { font: 800 1.45rem Manrope, sans-serif; letter-spacing: -.04em; white-space: nowrap; }
-    .brand span:last-child { color: var(--yellow); }
-    .brand-icon { margin-right: 6px; }
-
-    .nav-links { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
-    .nav-links a { font-size: .84rem; color: #e0edf8; font-weight: 600; transition: color .2s; }
-    .nav-links a:hover { color: var(--yellow); }
-
-    .menu-toggle { display: none; background: transparent; border: 1px solid #ffffff55; color: white; font-size: 1.4rem; border-radius: 10px; padding: 4px 11px; }
-
-    .hero-content { max-width: 1200px; margin: auto; padding: 80px 28px 130px; position: relative; z-index: 2; }
-    .eyebrow { text-transform: uppercase; letter-spacing: .13em; font-size: .76rem; font-weight: 800; color: var(--blue2); margin-bottom: 14px; }
-    .hero .eyebrow { color: var(--yellow); }
-    .hero h1 span { color: #f7cf5d; }
-    .hero-content > p:not(.eyebrow) { color: #d6e4f2; max-width: 590px; font-size: 1.1rem; margin: 22px 0 30px; }
-
-    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
-    .btn { display: inline-flex; justify-content: center; align-items: center; padding: 12px 20px; border: 0; border-radius: 11px; font: 700 .94rem 'DM Sans', sans-serif; cursor: pointer; transition: transform .2s, box-shadow .2s; }
-    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px #0002; }
-    .btn-primary { background: var(--yellow); color: #192b3e; }
-    .btn-outline { border: 1px solid #b6d2ed; color: white; background: #ffffff0b; }
-    .btn-outline-dark { border: 1px solid var(--blue); color: var(--blue); background: transparent; }
-    .btn-outline-dark:hover { background: var(--blue); color: white; }
-
-    .road-art { position: absolute; right: 5%; bottom: -45px; width: 360px; height: 360px; border: 1px solid #ffffff1a; border-radius: 50%; background: #ffffff08; }
-    .road-art:before { content: ""; position: absolute; width: 120px; height: 440px; left: 120px; top: -40px; background: #0b1725; border-left: 4px solid #ffffff18; border-right: 4px solid #ffffff18; transform: rotate(28deg); border-radius: 12px; }
-    .road-line { position: absolute; z-index: 1; left: 175px; top: 0; height: 360px; border-left: 4px dashed #f7cf5d; transform: rotate(28deg); }
-    .road-sign { position: absolute; z-index: 2; top: 60px; left: 35px; transform: rotate(-8deg); background: #e84d4d; color: white; font-weight: 900; font-size: 1rem; padding: 17px 13px; border: 4px solid white; outline: 3px solid #e84d4d; clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%); }
-
-    .traffic-light { position: absolute; z-index: 2; right: 35px; bottom: 70px; background: #172332; padding: 10px; border-radius: 18px; display: grid; gap: 8px; box-shadow: 0 10px 24px #0003; }
-    .traffic-light i { width: 27px; height: 27px; border-radius: 50%; background: #e64c4c; }
-    .traffic-light i:nth-child(2) { background: #f7c948; }
-    .traffic-light i:nth-child(3) { background: #20a875; }
-
-    .section { padding: 88px 28px; max-width: 1200px; margin: auto; }
-    .section-soft { max-width: none; background: var(--soft); }
-    .section-soft > .section-heading, .section-soft > .cards, .section-soft > .notice, .section-soft > .gallery-grid, .section-soft > .memory-container { max-width: 1144px; margin-left: auto; margin-right: auto; }
-
-    .section-heading { max-width: 760px; margin: 0 auto 42px; text-align: center; }
-    .section-heading > p:last-child { font-size: 1.03rem; }
-
-    .intro-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 65px; align-items: center; }
-    .intro-grid > div:first-child > p:not(.eyebrow) { font-size: 1.04rem; }
-
-    .purpose-card { background: var(--sky); padding: 32px; border-radius: var(--radius); border: 1px solid #d4e7f8; }
-    .purpose-icon { font-size: 2.5rem; margin-bottom: 15px; }
-    .check-list { padding-left: 22px; color: var(--ink); margin-bottom: 0; }
-    .check-list li { padding: 4px 0; }
-
-    .villa-card { padding: 20px; text-align: center; }
-    .villa-img { width: 100%; max-height: 230px; object-fit: cover; border-radius: 14px; margin-bottom: 14px; border: 1px solid #cce1f2; }
-
-    .cards { display: grid; gap: 22px; }
-    .three { grid-template-columns: repeat(3, 1fr); }
-
-    .cards.three {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.5rem;
-      margin-top: 2rem;
-    }
-
-    .info-card, .fine-card, .gallery-item { background: white; border: 1px solid var(--line); border-radius: var(--radius); padding: 27px; box-shadow: 0 5px 20px #193b5b08; }
-    .info-card p, .fine-card p, .gallery-item p { font-size: .94rem; }
-
-    .sign-shape { height: 86px; width: 86px; display: grid; place-items: center; margin: 0 auto 22px; font-size: 2.2rem; font-weight: 900; }
-    .sign-red { background: #e74e4e; color: white; border: 5px solid white; outline: 3px solid #e74e4e; clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%); }
-    .sign-yellow { background: #f6cc4f; color: #222; transform: rotate(45deg); border: 3px solid #202b39; border-radius: 7px; }
-    .sign-yellow::first-letter { transform: rotate(-45deg); }
-    .sign-blue { border-radius: 50%; background: #2464a5; color: white; border: 5px solid #e0ecf8; }
-
-    .tag { display: block; text-align: center; font-size: .75rem; font-weight: 800; letter-spacing: .03em; margin-bottom: 10px; }
-    .tag-red { color: #d63c3c; }
-    .tag-yellow { color: #a87900; }
-    .tag-blue { color: #2464a5; }
-
-    .info-card h3 { text-align: center; }
-    .example { padding-top: 12px; border-top: 1px solid var(--line); }
-
-    .notice { margin-top: 28px; background: #e8f3ff; border-left: 4px solid var(--blue2); padding: 17px 20px; border-radius: 9px; color: #28445e; }
-    .warning { background: #fff5dc; border-color: #e6ac28; color: #654d16; }
-
-    .rules-layout { display: grid; grid-template-columns: 1.5fr .7fr; gap: 40px; align-items: start; }
-    .rule-list { display: grid; gap: 10px; }
-    .rule { display: flex; gap: 18px; padding: 19px 0; border-bottom: 1px solid var(--line); }
-    .rule > span { font: 800 1.2rem Manrope, sans-serif; color: var(--blue2); background: var(--sky); height: 44px; min-width: 44px; display: grid; place-items: center; border-radius: 12px; }
-    .rule h3 { margin: 0 0 6px; }
-    .rule p { margin: 0; }
-
-    .tip-card { padding: 30px; border-radius: var(--radius); background: #12243a; color: white; position: sticky; top: 100px; }
-    .tip-card p { color: #d2deea; }
-    .tip-icon { font-size: 2.3rem; }
-    .mini-road { font-size: 1.8rem; padding-top: 15px; border-top: 1px solid #ffffff2c; }
-    .small-note { font-size: .8rem; color: #7a8795; margin-top: 22px; }
-
-    .section-dark { max-width: none; background: #11243a; color: white; }
-    .section-dark .section-heading .eyebrow { color: var(--yellow); }
-    .section-dark .section-heading > p:last-child { color: #b9cadd; }
-
-    .lights-grid { max-width: 1050px; margin: auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-    .light-card { display: flex; align-items: center; gap: 20px; background: #ffffff0a; border: 1px solid #ffffff1b; border-radius: 18px; padding: 23px; }
-    .light-card p { color: #c4d3e3; font-size: .9rem; margin: 0; }
-    .light-card h3 { font-size: 1.05rem; }
-
-    .light { flex-shrink: 0; width: 66px; height: 170px; background: #202b39; border: 5px solid #33485e; border-radius: 30px; position: relative; }
-    .light:before, .light:after { content: ""; position: absolute; left: 12px; width: 32px; height: 32px; border-radius: 50%; background: #ffffff20; }
-    .light:before { top: 12px; }
-    .light:after { bottom: 12px; }
-    .red-light { background: radial-gradient(circle at 50% 24%, #ff4e4e 0 14px, transparent 15px), #202b39; }
-    .green-light { background: radial-gradient(circle at 50% 76%, #26d89b 0 14px, transparent 15px), #202b39; }
-    .amber-light { background: radial-gradient(circle at 50% 50%, #ffca48 0 14px, transparent 15px), #202b39; }
-
-    .fine-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-    .fine-top { margin: -27px -27px 24px; padding: 13px 20px; border-radius: 20px 20px 0 0; font-weight: 800; color: white; }
-    .fine-green { background: #249a70; }
-    .fine-orange { background: #e99b2b; }
-    .fine-red { background: #df4b4b; }
-    .fine-example { border-top: 1px solid var(--line); padding-top: 12px; font-size: .85rem !important; }
-
-    .chat-layout { display: grid; grid-template-columns: .8fr 1.2fr; gap: 28px; max-width: 1000px; margin: auto; }
-    .chat-info { background: var(--sky); border-radius: var(--radius); padding: 30px; }
-    .chat-emoji { font-size: 2.7rem; }
-    .chat-info p { margin-bottom: 10px; }
-
-    .suggestions { display: grid; gap: 9px; margin-top: 15px; max-height: 280px; overflow-y: auto; padding-right: 6px; }
-    .suggestion { border: 1px solid #c8dced; border-radius: 10px; background: white; padding: 10px 12px; text-align: left; color: #285173; font: 600 .85rem 'DM Sans', sans-serif; cursor: pointer; transition: background .2s; }
-    .suggestion:hover { background: #dceefa; }
-
-    .chat-box { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column; min-height: 430px; background: white; }
-    .chat-header { padding: 17px 20px; background: #f8fafc; border-bottom: 1px solid var(--line); font-weight: 800; font-size: .9rem; }
-    .online-dot { display: inline-block; width: 8px; height: 8px; background: #25b981; border-radius: 50%; margin-right: 8px; }
-    .chat-status { float: right; color: #718195; font-size: .78rem; font-weight: 500; }
-    .chat-messages { padding: 22px; flex: 1; display: flex; flex-direction: column; gap: 12px; max-height: 360px; overflow-y: auto; }
-    .message { max-width: 90%; padding: 12px 15px; border-radius: 15px; font-size: .9rem; white-space: pre-line; }
-    .bot-message { background: #eef3f8; color: #24394e; border-top-left-radius: 4px; align-self: flex-start; }
-    .user-message { background: #1f5b99; color: white; border-top-right-radius: 4px; align-self: flex-end; }
-    .chat-form { display: flex; gap: 8px; padding: 13px; border-top: 1px solid var(--line); }
-    .chat-form input { min-width: 0; flex: 1; border: 1px solid #d8e1ea; border-radius: 10px; padding: 12px; font: inherit; outline-color: var(--blue2); }
-    .chat-form button { width: 46px; border: 0; border-radius: 10px; background: var(--blue); color: white; font-size: 1.3rem; cursor: pointer; }
-    .chat-disclaimer { padding: 0 16px 13px; margin: 0; font-size: .72rem; }
-
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 1.5rem;
-      margin-top: 2rem;
-    }
-
-    .gallery-item {
-      background: #ffffff;
-      padding: 1.25rem;
-      border-radius: 12px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-      border: 1px solid #eaeaea;
-      text-align: center;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .gallery-item:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
-    }
-
-    .evidence-img {
-      width: 100%;
-      height: 160px;
-      object-fit: cover;
-      border-radius: 8px;
       margin-bottom: 1rem;
-      background-color: #f0f2f5;
+      padding-top: 0.9rem;
+      border-top: 1px solid #e2e8f0;
     }
-
-    .gallery-item h3 {
-      font-size: 1.1rem;
-      margin-bottom: 0.5rem;
-      color: #1e293b;
+    .crud-filter-inputs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      flex: 1;
+      min-width: 240px;
     }
-
-    .gallery-item p {
-      font-size: 0.95rem;
-      color: #64748b;
+    .crud-filter-inputs input {
+      flex: 1;
+      min-width: 190px;
+      width: auto;
+    }
+    .crud-filter-inputs select {
+      width: auto;
+    }
+    .crud-table-wrap {
+      overflow-x: auto;
+    }
+    .crud-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    .crud-table th,
+    .crud-table td {
+      padding: 0.65rem 0.6rem;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: left;
+    }
+    .crud-table th {
+      background: #f1f5f9;
+      font-weight: 700;
+    }
+    .status-pill {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.78rem;
+    }
+    .status-pagada {
+      background: #dcfce7;
+      color: #166534;
+    }
+    .status-pendiente {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+    .btn-sm {
+      padding: 0.3rem 0.6rem;
+      font-size: 0.8rem;
+    }
+    .btn-danger-outline {
+      border-color: #ef4444;
+      color: #b91c1c;
+    }
+    .ref-links-list {
+      margin: 0.5rem 0 0 1.2rem;
+    }
+    .ref-links-list li {
+      margin-bottom: 0.35rem;
+    }
+    .crud-feedback {
       margin: 0;
-    }
-
-    .visual-sign { height: 100px; display: grid; place-items: center; margin: 0 auto 20px; font-size: 2rem; font-weight: 900; }
-    .stop-sign { width: 100px; background: #e84d4d; color: white; border: 5px solid white; outline: 3px solid #e84d4d; clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%); font-size: 1.3rem; }
-    .warning-sign { width: 82px; height: 82px; transform: rotate(45deg); background: #f7ce4e; border: 3px solid #1d2b3b; border-radius: 6px; margin-top: 10px; margin-bottom: 30px; color: #18283a; }
-    .warning-sign::first-letter { transform: rotate(-45deg); }
-    .info-sign { width: 86px; height: 86px; background: #2869ad; color: white; border-radius: 50%; border: 5px solid #d7e7f8; }
-    .school-sign { width: 88px; height: 88px; background: #f7ce4e; border: 3px solid #24354a; border-radius: 7px; color: #24354a; }
-
-    .quiz-section { max-width: 900px; }
-    .quiz-card { max-width: 750px; margin: auto; padding: 30px; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); background: white; }
-    fieldset { border: 0; padding: 0 0 22px; margin: 0 0 22px; border-bottom: 1px solid var(--line); }
-    legend { font-weight: 800; margin-bottom: 12px; }
-    .quiz-card label { display: block; padding: 7px 10px; border-radius: 8px; color: #45596d; cursor: pointer; }
-    .quiz-card label:hover { background: var(--soft); }
-    .quiz-card input { accent-color: var(--blue); margin-right: 8px; }
-    .quiz-result { font-weight: 800; margin: 18px 0 0; }
-
-    /* --- ESTILOS DEL MEMORAMA --- */
-    .memory-container { max-width: 650px; margin: 0 auto; }
-    .memory-stats { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; font-weight: 700; flex-wrap: wrap; gap: 1rem; color: var(--ink); }
-    .memory-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; perspective: 1000px; }
-
-    .memory-card { height: 110px; position: relative; transform-style: preserve-3d; transition: transform .5s ease; cursor: pointer; }
-    .memory-card.flipped, .memory-card.matched { transform: rotateY(180deg); }
-    .memory-card.matched { cursor: default; }
-
-    .card-face { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; border-radius: 14px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 8px; box-shadow: 0 4px 12px rgba(17, 42, 68, 0.08); font-size: .85rem; font-weight: 700; }
-    .card-front { background: white; border: 2px solid var(--line); color: var(--ink); transform: rotateY(180deg); }
-    .card-front .icon { font-size: 2.1rem; margin-bottom: 4px; }
-    .card-back { background: linear-gradient(135deg, var(--navy), var(--blue)); color: var(--yellow); font-size: 1.8rem; border: 2px solid #234770; }
-    .memory-win-message { margin-top: 1.5rem; text-align: center; font-size: 1.2rem; font-weight: 800; color: var(--green); }
-
-    .footer { padding: 40px 28px; background: #0c1928; color: white; text-align: center; }
-    .footer-brand { display: inline-block; margin-bottom: 12px; }
-    .footer p { color: #b7c5d5; margin: 5px; }
-    .footer-small { font-size: .78rem; max-width: 650px; margin: 15px auto !important; }
-    .back-top { display: inline-block; color: var(--yellow); font-weight: 700; margin-top: 15px; }
-    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
-
-    @media(max-width: 980px) {
-      .nav-links { gap: 10px; }
-      .nav-links a { font-size: .78rem; }
-      .road-art { right: -100px; opacity: .65; }
-      .intro-grid { gap: 35px; }
-      .lights-grid { grid-template-columns: 1fr; }
-      .light-card { max-width: 650px; margin: auto; width: 100%; }
-      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-
-    @media(max-width: 720px) {
-      .navbar { padding: 18px 20px; }
-      .menu-toggle { display: block; }
-      .nav-links { display: none; position: absolute; top: 72px; left: 15px; right: 15px; background: #10243a; padding: 18px; border-radius: 14px; box-shadow: var(--shadow); align-items: stretch; flex-direction: column; }
-      .nav-links.open { display: flex; }
-      .nav-links a { font-size: .95rem; padding: 5px; }
-      .hero { min-height: 650px; }
-      .hero-content { padding: 65px 22px 115px; }
-      .hero-content > p:not(.eyebrow) { font-size: 1rem; }
-      .road-art { transform: scale(.7); transform-origin: bottom right; right: -105px; bottom: -80px; opacity: .45; }
-      .section { padding: 65px 20px; }
-      .intro-grid, .rules-layout, .chat-layout { grid-template-columns: 1fr; }
-      .three, .fine-grid { grid-template-columns: 1fr; }
-      .purpose-card { padding: 25px; }
-      .tip-card { position: static; }
-      .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-      .gallery-item { padding: 18px 12px; }
-      .light-card { padding: 18px; gap: 14px; }
-      .light { width: 55px; height: 145px; }
-      .light:before, .light:after { left: 8px; }
-      .quiz-card { padding: 22px 18px; }
-      .section-heading { margin-bottom: 30px; }
-      .memory-grid { grid-template-columns: repeat(3, 1fr); }
-    }
-
-    @media(max-width: 420px) {
-      .hero-actions { align-items: stretch; flex-direction: column; max-width: 280px; }
-      .gallery-grid { grid-template-columns: 1fr 1fr; }
-      .gallery-item h3 { font-size: 1rem; }
-      .gallery-item p { font-size: .83rem; }
-      .chat-status { display: none; }
-      .memory-grid { grid-template-columns: repeat(2, 1fr); }
+      font-weight: 600;
     }
   </style>
 </head>
@@ -334,7 +188,7 @@
         <a href="#senalamientos">Señalamientos</a>
         <a href="#reglamento">Reglamento</a>
         <a href="#semaforos">Semáforos</a>
-        <a href="#multas">Multas</a>
+        <a href="#multas">Multas y CRUD</a>
         <a href="#campana">Campaña</a>
         <a href="#evidencias">Evidencias</a>
         <a href="#chatbot">Asistente</a>
@@ -343,15 +197,24 @@
         <a href="#memorama">Memorama</a>
       </div>
     </nav>
-    <div class="hero-content">
-      <p class="eyebrow">CECyTEM · Plantel Villa Victoria</p>
-      <h1>La seguridad vial<br><span>es responsabilidad de todos.</span></h1>
-      <p>Conoce las señales, respeta el reglamento y toma mejores decisiones al caminar, andar en bicicleta o viajar en vehículo.</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="#senalamientos">Aprender señales</a>
-        <a class="btn btn-outline" href="#quiz">Poner a prueba mis conocimientos</a>
+
+    <div class="hero-content hero-main-layout">
+      <div>
+        <p class="eyebrow">CECyTEM · Plantel Villa Victoria</p>
+        <h1>La seguridad vial<br><span>es responsabilidad de todos.</span></h1>
+        <p>Conoce las señales, respeta el reglamento y toma mejores decisiones al caminar, andar en bicicleta o viajar en vehículo.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#senalamientos">Aprender señales</a>
+          <a class="btn btn-outline" href="#multas">Consultar / Gestionar multas</a>
+        </div>
+      </div>
+
+      <!-- Contenedor ajustado exactamente a la imagen del logo -->
+      <div class="hero-logo-slot" id="logoSlot">
+        <img src="logo-cecytvial.jpg" alt="Logo del proyecto CECyTVial" class="hero-logo-img">
       </div>
     </div>
+
     <div class="road-art" aria-hidden="true"><div class="road-line"></div><div class="road-sign sign-stop">ALTO</div><div class="traffic-light"><i></i><i></i><i></i></div></div>
   </header>
 
@@ -427,7 +290,16 @@
           <article class="rule"><span>05</span><div><h3>No conduzcas bajo efectos de alcohol o drogas</h3><p>Estas sustancias alteran la atención, la coordinación y el tiempo de reacción.</p></div></article>
           <article class="rule"><span>06</span><div><h3>Obedece señales y semáforos</h3><p>No bloquees intersecciones y mantén una distancia segura con otros vehículos.</p></div></article>
         </div>
-        <aside class="tip-card"><span class="tip-icon">💡</span><h3>Antes de salir</h3><p>Planea tu ruta, revisa las condiciones del vehículo y sal con tiempo para no tener que apresurarte.</p><div class="mini-road">🚶‍♀️ 🚲 🚗</div></aside>
+        <aside class="tip-card">
+          <span class="tip-icon">💡</span>
+          <h3>Normativa oficial Edomex</h3>
+          <p>Consulta la normatividad vigente en el Estado de México antes de conducir o realizar un trámite vehicular:</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://mexico.justia.com/estatales/mexico/leyes/ley-de-movilidad-del-estado-de-mexico/" target="_blank" rel="noopener noreferrer">Ley de Movilidad Edomex</a>
+            <a class="btn btn-outline" href="https://pagosytramites.edomex.gob.mx/ingresos/ControlObl/RedirVG?fw=../faces/ControlObl/Multas/Inicio.xhtml&bn=MultaBean&P=2" target="_blank" rel="noopener noreferrer">Portal Pagos y Multas Edomex</a>
+          </div>
+          <div class="mini-road">🚶‍♀️ 🚲 🚗</div>
+        </aside>
       </div>
       <p class="small-note">Esta sección es informativa y no sustituye el reglamento oficial. Las reglas y sanciones aplicables dependen de la jurisdicción y de las disposiciones vigentes.</p>
     </section>
@@ -447,16 +319,135 @@
 
     <section class="section section-soft" id="multas">
       <div class="section-heading">
-        <p class="eyebrow">05 · Multas y sanciones</p>
+        <p class="eyebrow">05 · Multas, sanciones y sistema CRUD</p>
         <h2>Las infracciones tienen consecuencias</h2>
-        <p>La sanción puede variar según la infracción, el municipio, la normativa vigente y las circunstancias del caso.</p>
+        <p>Consulta información oficial, revisa portales del Estado de México y gestiona registros de infracciones desde el panel administrativo.</p>
       </div>
+
+      <!-- Enlaces oficiales a Reglamento y Portal de Pagos / Consulta del Estado de México -->
+      <div class="notice">
+        <strong>Enlaces oficiales de consulta y pago (Estado de México):</strong>
+        <ul class="ref-links-list">
+          <li><a href="https://mexico.justia.com/estatales/mexico/leyes/ley-de-movilidad-del-estado-de-mexico/" target="_blank" rel="noopener noreferrer">Marco normativo de movilidad del Estado de México</a></li>
+          <li><a href="https://pagosytramites.edomex.gob.mx/ingresos/ControlObl/RedirVG?fw=../faces/ControlObl/Multas/Inicio.xhtml&bn=MultaBean&P=2" target="_blank" rel="noopener noreferrer">Portal de Pagos y Trámites del Gobierno del Estado de México (Multas / Líneas de captura)</a></li>
+          <li><a href="https://www.multasdetransito.com.mx/infracciones/edo-estado-de-mexico" target="_blank" rel="noopener noreferrer">Guía de consulta de infracciones y verificación en el Estado de México</a></li>
+        </ul>
+      </div>
+
       <div class="fine-grid">
         <article class="fine-card"><div class="fine-top fine-green">Leves</div><h3>Incumplimientos de menor riesgo</h3><p>Algunas faltas administrativas pueden implicar una amonestación o sanción económica, según el reglamento aplicable.</p><p class="fine-example">Ejemplo ilustrativo: no cumplir una indicación de estacionamiento.</p></article>
         <article class="fine-card"><div class="fine-top fine-orange">Graves</div><h3>Conductas que elevan el riesgo</h3><p>Pueden generar sanciones mayores cuando ponen en peligro a otras personas o afectan la circulación.</p><p class="fine-example">Ejemplo ilustrativo: exceder el límite de velocidad establecido.</p></article>
         <article class="fine-card"><div class="fine-top fine-red">Muy graves</div><h3>Conductas de alto peligro</h3><p>Pueden tener consecuencias importantes de acuerdo con la legislación vigente.</p><p class="fine-example">Ejemplo ilustrativo: conducir bajo efectos de alcohol o ignorar una indicación que pone en riesgo vidas.</p></article>
       </div>
-      <div class="notice warning"><strong>Importante:</strong> los montos cambian y no deben tomarse de esta página como cifras oficiales. Consulta el reglamento de tránsito vigente del Estado de México o la autoridad competente para conocer el importe exacto en UMA y las sanciones aplicables.</div>
+
+      <!-- Panel Administrador + CRUD de Multas -->
+      <div class="crud-panel" id="adminCrudPanel">
+        <div class="crud-header">
+          <div>
+            <span class="tag tag-blue">PANEL ADMINISTRADOR · CRUD</span>
+            <h3>Registro y control de multas viales</h3>
+            <p class="small-note">Inserta, consulta, modifica o elimina infracciones y guarda los cambios en la base de datos.</p>
+          </div>
+          <div class="crud-controls">
+            <span id="adminStatusBadge" class="tag tag-yellow">Modo Administrador: ACTIVO</span>
+            <button type="button" id="toggleAdminBtn" class="btn btn-outline">Cambiar a Modo Consulta</button>
+          </div>
+        </div>
+
+        <!-- Formulario Insertar / Modificar (CREATE / UPDATE) -->
+        <form id="multaForm" class="crud-form">
+          <input type="hidden" id="multaId" name="id">
+
+          <div class="crud-field">
+            <label for="multaFecha">Fecha *</label>
+            <input type="date" id="multaFecha" name="fecha" required>
+          </div>
+
+          <div class="crud-field">
+            <label for="multaMatricula">Matrícula del vehículo *</label>
+            <input type="text" id="multaMatricula" name="matricula" placeholder="Ej. NTY-482-A" required>
+          </div>
+
+          <div class="crud-field">
+            <label for="multaTipo">Tipo de multa *</label>
+            <select id="multaTipo" name="tipo" required>
+              <option value="Leve">Leve</option>
+              <option value="Media">Media</option>
+              <option value="Grave">Grave</option>
+              <option value="Administrativa">Administrativa</option>
+              <option value="Sanción económica">Sanción económica</option>
+            </select>
+          </div>
+
+          <div class="crud-field">
+            <label for="multaInfraccion">Infracción *</label>
+            <input type="text" id="multaInfraccion" name="infraccion" placeholder="Ej. Exceso de velocidad / No usar cinturón" required>
+          </div>
+
+          <div class="crud-field">
+            <label for="multaMonto">Monto cantidad ($)</label>
+            <input type="number" id="multaMonto" name="monto" min="0" step="0.01" placeholder="Ej. 1173.10">
+          </div>
+
+          <div class="crud-field">
+            <label for="multaCorralon">Sanción de corralón</label>
+            <select id="multaCorralon" name="corralon">
+              <option value="No amerita corralón">No amerita corralón</option>
+              <option value="Amerita corralón (Depósito vehicular)">Amerita corralón (Depósito vehicular)</option>
+            </select>
+          </div>
+
+          <div class="crud-field">
+            <label for="multaStatus">Status *</label>
+            <select id="multaStatus" name="status" required>
+              <option value="Pendiente">Pendiente</option>
+              <option value="Pagada">Pagada</option>
+            </select>
+          </div>
+
+          <div class="crud-actions-row">
+            <button type="submit" id="guardarMultaBtn" class="btn btn-primary">Guardar multa en BD</button>
+            <button type="button" id="cancelarEdicionBtn" class="btn btn-outline">Cancelar</button>
+          </div>
+        </form>
+
+        <!-- Barra de Consulta / Búsqueda (READ / FILTER) -->
+        <div class="crud-filter-bar">
+          <div class="crud-filter-inputs">
+            <input type="search" id="buscarMatricula" placeholder="Consultar por matrícula o infracción...">
+            <select id="filtroStatus">
+              <option value="TODOS">Todos los status</option>
+              <option value="Pendiente">Pendiente</option>
+              <option value="Pagada">Pagada</option>
+            </select>
+            <button type="button" id="limpiarFiltroBtn" class="btn btn-outline">Limpiar</button>
+          </div>
+          <p id="crudFeedback" class="small-note crud-feedback" aria-live="polite"></p>
+        </div>
+
+        <!-- Tabla de Multas -->
+        <div class="crud-table-wrap">
+          <table id="tablaMultas" class="crud-table">
+            <thead>
+              <tr>
+                <th>Fecha</th>
+                <th>Matrícula</th>
+                <th>Tipo</th>
+                <th>Infracción</th>
+                <th>Monto ($)</th>
+                <th>Corralón</th>
+                <th>Status</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="multasTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="notice warning">
+        <strong>Importante:</strong> los montos cambian y no deben tomarse de esta página como cifras oficiales. Consulta el reglamento de tránsito vigente del Estado de México o la autoridad competente para conocer el importe exacto y las sanciones aplicables.
+      </div>
     </section>
 
     <!-- SECCIÓN: CAMPAÑA DE CONCIENTIZACIÓN VIAL -->
@@ -500,35 +491,36 @@
         <h2>Desarrolladores del Proyecto</h2>
         <p>Conoce a los integrantes del equipo y las tareas que realizamos en el desarrollo de la aplicación web de seguridad vial.</p>
       </div>
+
       <div class="gallery-grid">
         <article class="gallery-item">
-          <img src="evidencia1.jpg" alt="Areli - Desarrolladora 1" class="evidence-img">
-          <span class="tag tag-blue">DESARROLLADORA 1</span>
-          <h3>Areli</h3>
+          <img src="evidencia1.jpg" alt="Areli Lopez Caballero" class="evidence-img">
+          <span class="tag tag-blue">DESARROLLAD@</span>
+          <h3>Areli Lopez Caballero</h3>
           <p>Diseño de interfaces gráficas para el módulo de señalamientos y organización de contenidos educativos.</p>
         </article>
         <article class="gallery-item">
-          <img src="evidencia2.jpg" alt="Mishel - Desarrolladora 2" class="evidence-img">
-          <span class="tag tag-blue">DESARROLLADORA 2</span>
-          <h3>Mishel</h3>
+          <img src="evidencia2.jpg" alt="Mishell Olmos Tenorio" class="evidence-img">
+          <span class="tag tag-blue">DESARROLLAD@</span>
+          <h3>Mishell Olmos Tenorio</h3>
           <p>Programación de la estructura web, maquetación de secciones y optimización de la navegación general.</p>
         </article>
         <article class="gallery-item">
-          <img src="evidencia3.jpg" alt="Alan - Desarrollador 3" class="evidence-img">
-          <span class="tag tag-blue">DESARROLLADOR 3</span>
-          <h3>Alan</h3>
+          <img src="evidencia3.jpg" alt="Alan David Martinez Villafaña" class="evidence-img">
+          <span class="tag tag-blue">DESARROLLAD@</span>
+          <h3>Alan David Martinez Villafaña</h3>
           <p>Investigación y revisión de reglamentos de tránsito e información educativa sobre normativas viales.</p>
         </article>
         <article class="gallery-item">
-          <img src="evidencia4.jpg" alt="Yuliet - Desarrolladora 4" class="evidence-img">
-          <span class="tag tag-blue">DESARROLLADORA 4</span>
-          <h3>Yuliet</h3>
+          <img src="evidencia4.jpg" alt="Arely Yuliet Munguia Alanis" class="evidence-img">
+          <span class="tag tag-blue">DESARROLLAD@</span>
+          <h3>Arely Yuliet Munguia Alanis</h3>
           <p>Elaboración de recursos visuales, diseño del material de campaña y estructuración de la sección de multas.</p>
         </article>
         <article class="gallery-item">
-          <img src="evidencia5.jpg" alt="Joselin - Desarrolladora 5" class="evidence-img">
-          <span class="tag tag-blue">DESARROLLADORA 5</span>
-          <h3>Joselin</h3>
+          <img src="evidencia5.jpg" alt="Jocelin Sanchez Matias" class="evidence-img">
+          <span class="tag tag-blue">DESARROLLAD@</span>
+          <h3>Jocelin Sanchez Matias</h3>
           <p>Implementación de los apartados interactivos, pruebas de funcionamiento y validación del resultado final.</p>
         </article>
       </div>
@@ -658,7 +650,7 @@
         <div class="memory-stats">
           <span>Intentos: <strong id="memory-moves">0</strong></span>
           <span>Pares encontrados: <strong id="memory-matches">0</strong>/6</span>
-          <button id="memory-restart" class="btn btn-outline-dark">Reiniciar juego</button>
+          <button id="memory-restart" class="btn btn-outline">Reiniciar juego</button>
         </div>
 
         <div class="memory-grid" id="memory-grid">
@@ -678,328 +670,323 @@
   </footer>
 
   <script>
-    // Menú adaptable para celulares
-    const menuToggle = document.getElementById('menuToggle');
-    const navLinks = document.getElementById('navLinks');
+    document.addEventListener("DOMContentLoaded", () => {
+      const STORAGE_KEY = "cecytvial_multas_v1";
+      const API_URL = "api/multas.php";
 
-    menuToggle.addEventListener('click', () => {
-      const isOpen = navLinks.classList.toggle('open');
-      menuToggle.setAttribute('aria-expanded', String(isOpen));
-    });
-
-    navLinks.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        navLinks.classList.remove('open');
-        menuToggle.setAttribute('aria-expanded', 'false');
-      });
-    });
-
-    // Asistente vial con 50 respuestas educativas predefinidas
-    const chatForm = document.getElementById('chatForm');
-    const chatInput = document.getElementById('chatInput');
-    const chatMessages = document.getElementById('chatMessages');
-
-    function addMessage(text, className) {
-      const message = document.createElement('div');
-      message.className = `message ${className}`;
-      message.textContent = text;
-      chatMessages.appendChild(message);
-      chatMessages.scrollTop = chatMessages.scrollHeight;
-    }
-
-    function getAnswer(question) {
-      const q = question.toLowerCase();
-
-      if (q.includes('roja') || q.includes('rojo') && (q.includes('luz') || q.includes('semáforo') || q.includes('semaforo')) || q.includes('significa la luz roja')) {
-        return '1. La luz roja indica alto total. Debes detenerte antes de la línea de alto o del cruce peatonal sin invadirlo.';
-      }
-      if (q.includes('verde') && (q.includes('luz') || q.includes('semáforo') || q.includes('semaforo'))) {
-        return '2. La luz verde indica que puedes avanzar, pero siempre haciéndolo con precaución y verificando que el camino esté libre.';
-      }
-      if (q.includes('amarilla') || q.includes('amarillo') && (q.includes('luz') || q.includes('semáforo') || q.includes('semaforo'))) {
-        return '3. La luz amarilla advierte el cambio próximo a rojo. Detente si puedes hacerlo con seguridad; nunca aceleres para ganarle.';
-      }
-      if (q.includes('semáforo intermitente') || q.includes('intermitente rojo') || q.includes('rojo parpadeante')) {
-        return '4. Un semáforo con luz roja intermitente funciona como una señal de Alto: debes detenerte por completo y ceder el paso antes de continuar.';
-      }
-      if (q.includes('intermitente amarillo') || q.includes('amarillo parpadeante')) {
-        return '5. Una luz amarilla intermitente indica precaución; puedes avanzar reduciendo la velocidad y cediendo el paso si es necesario.';
-      }
-      if (q.includes('semáforo apagado') || q.includes('no sirve el semáforo')) {
-        return '6. Si el semáforo no funciona, el cruce se convierte en un alto de cortesía general: los conductores deben alternar el paso con extrema precaución.';
-      }
-      if (q.includes('señales rojas') || q.includes('restrictivas') || q.includes('señal restrictiva')) {
-        return '7. Las señales restrictivas son rojas con blanco y negro; indican prohibiciones, obligaciones o límites que debes obedecer obligatoriamente.';
-      }
-      if (q.includes('señales amarillas') || q.includes('preventivas') || q.includes('señal preventiva')) {
-        return '8. Las señales preventivas son amarillas con símbolos negros; advierten sobre peligros inminentes o cambios en el camino para reducir la velocidad.';
-      }
-      if (q.includes('señales azules') || q.includes('informativas') || q.includes('señal informativa')) {
-        return '9. Las señales informativas son azules o verdes; orientan sobre destinos, distancias, servicios médicos, gasolineras o sitios de interés.';
-      }
-      if (q.includes('señal de alto') || q.includes('octagonal')) {
-        return '10. La señal de Alto es la única de forma octagonal; exige detener totalmente el vehículo y ceder el paso antes de reanudar la marcha.';
-      }
-      if (q.includes('cruce escolar') || q.includes('señal de escuela')) {
-        return '11. La señal de cruce escolar indica la proximidad de un centro educativo; debes disminuir drásticamente la velocidad y cuidar a los estudiantes.';
-      }
-      if (q.includes('velocidad máxima') || q.includes('limite de velocidad') || q.includes('límite de velocidad')) {
-        return '12. Los letreros de velocidad máxima señalan el límite permitido en esa vía; rebasarlo incrementa exponencialmente el riesgo de un accidente fatal.';
-      }
-      if (q.includes('no estacionarse') || q.includes('estacionamiento prohibido')) {
-        return '13. La señal de no estacionarse prohíbe dejar vehículos detenidos en esa acera para evitar obstruir el flujo vehicular o de emergencias.';
-      }
-      if (q.includes('curva peligrosa') || q.includes('camino sinuoso')) {
-        return '14. La señal de curva peligrosa advierte un trazo cerrado en el camino; reduce la velocidad antes de entrar en ella para evitar derrapes.';
-      }
-      if (q.includes('bache') || q.includes('camino resbaloso') || q.includes('superficie mojada')) {
-        return '15. La señal de camino resbaloso indica poca adherencia en el pavimento; evita frenados bruscos o giros violentos.';
-      }
-      if (q.includes('peatonal señal') || q.includes('zona de peatones señal')) {
-        return '16. La señal de cruce peatonal advierte que las personas a pie tienen preferencia absoluta en ese tramo de la vía.';
-      }
-      if (q.includes('cruzar la calle') || q.includes('como cruzar') || q.includes('paso peatonal')) {
-        return '17. Al cruzar la calle, utiliza siempre el puente o paso peatonal, mira a ambos lados (izquierda-derecha-izquierda) y asegúrate de que los autos estén detenidos.';
-      }
-      if (q.includes('celular al caminar') || q.includes('distracción al caminar')) {
-        return '18. Nunca uses el teléfono celular ni audífonos con volumen alto al caminar por la calle; pierdes la noción del entorno y de los vehículos cercanos.';
-      }
-      if (q.includes('preferencia del peatón') || q.includes('quien tiene preferencia')) {
-        return '19. El peatón tiene absoluta preferencia de paso en esquinas, zonas escolares, cruces peatonales y cuando el vehículo va a dar vuelta.';
-      }
-      if (q.includes('caminar de noche') || q.includes('ropa oscura')) {
-        return '20. Si caminas de noche, intenta vestir ropa clara o con elementos reflectantes para que los conductores puedan distinguirte con facilidad.';
-      }
-      if (q.includes('niños en la calle') || q.includes('menores caminando')) {
-        return '21. Los niños pequeños nunca deben cruzar la calle solos; deben hacerlo siempre tomados de la mano de un adulto y por zonas seguras.';
-      }
-      if (q.includes('esquinas ciegas') || q.includes('cruzar entre autos')) {
-        return '22. Nunca cruces la calle entre vehículos estacionados (esquinas ciegas); los conductores no pueden verte al iniciar la marcha.';
-      }
-      if (q.includes('banqueta') || q.includes('orilla de la calle')) {
-        return '23. Camina siempre por la banqueta o acera, manteniéndote alejado del borde de la pista para evitar alcances de vehículos.';
-      }
-      if (q.includes('discapacitados') || q.includes('personas con movilidad reducida')) {
-        return '24. Cede siempre el tiempo adicional necesario a personas con discapacidad, adultos mayores o embarazadas al cruzar la calle.';
-      }
-      if (q.includes('cinturón de seguridad') || q.includes('cinturon')) {
-        return '25. El uso de cinturón de seguridad es obligatorio para todos los pasajeros del vehículo; reduce drásticamente lesiones graves en caso de impacto.';
-      }
-      if (q.includes('uso del celular') || q.includes('teléfono al conducir') || q.includes('textear')) {
-        return '26. Usar el celular al conducir multiplica por cuatro el riesgo de accidentes. Si necesitas contestar, detente en un sitio seguro.';
-      }
-      if (q.includes('alcohol') || q.includes('alcoholímetro') || q.includes('borracho') || q.includes('drogas')) {
-        return '27. Nunca conduzcas bajo los efectos del alcohol o sustancias enervantes; disminuyen los reflejos, la visión y la coordinación motriz.';
-      }
-      if (q.includes('distancia de seguridad') || q.includes('distancia entre autos')) {
-        return '28. Mantén al menos la distancia de dos segundos (o un auto por cada 10 km/h) respecto al vehículo de adelante para frenar sin riesgos.';
-      }
-      if (q.includes('rebasar') || q.includes('adelantar')) {
-        return '29. Rebasa únicamente por el carril izquierdo, asegurándote de tener visibilidad completa, usando direccionales y nunca en curvas o pendientes.';
-      }
-      if (q.includes('direccionales') || q.includes('luces intermitentes')) {
-        return '30. Utiliza siempre las luces direccionales para avisar con anticipación cualquier cambio de carril, vuelta o incorporación.';
-      }
-      if (q.includes('luces nocturnas') || q.includes('faros')) {
-        return '31. Enciende las luces delanteras y traseras de tu vehículo desde el atardecer, en carretera o cuando las condiciones climáticas reduzcan la visibilidad.';
-      }
-      if (q.includes('estacionarse en pendiente') || q.includes('subida')) {
-        return '32. Al estacionarte en pendiente, gira las ruedas hacia la banqueta y acciona debidamente el freno de mano para evitar que el auto ruede.';
-      }
-      if (q.includes('transporte escolar') || q.includes('autobús escolar')) {
-        return '33. Detén completamente tu marcha cuando un autobús escolar baje o suba pasajeros con luces intermitentes activadas.';
-      }
-      if (q.includes('claxon') || q.includes('bocina')) {
-        return '34. Utiliza el claxon únicamente para prevenir situaciones de peligro inminente, no como herramienta de frustración o ruido innecesario.';
-      }
-      if (q.includes('documentos') || q.includes('licencia') || q.includes('tarjeta de circulación')) {
-        return '35. Al conducir, lleva siempre contigo tu licencia de conducir vigente, tarjeta de circulación y comprobante de póliza de seguro.';
-      }
-      if (q.includes('casco de moto') || q.includes('casco bicicleta')) {
-        return '36. El uso de casco certificado y bien abrochado es obligatorio y vital para proteger la cabeza ante caídas o colisiones en moto o bicicleta.';
-      }
-      if (q.includes('ciclista en la calle') || q.includes('bicicleta reglas')) {
-        return '37. Los ciclistas deben circular por el carril derecho o ciclovías, respetando los mismos semáforos y señales que los automóviles.';
-      }
-      if (q.includes('espejos retrovisores moto') || q.includes('puntos ciegos moto')) {
-        return '38. Los motociclistas deben evitar zigzaguear entre carriles densos y respetar los puntos ciegos de los vehículos pesados.';
-      }
-      if (q.includes('chaleco reflectante bici') || q.includes('luz en bicicleta')) {
-        return '39. Al andar en bicicleta de noche, es indispensable portar luces delanteras blancas, luces rojas traseras y ropa visible.';
-      }
-      if (q.includes('pasajero en moto') || q.includes('acompañante moto')) {
-        return '40. Los acompañantes en motocicleta también deben portar casco protector y sujetarse firmemente de la cintura del conductor.';
-      }
-      if (q.includes('puerta de auto') || q.includes('abrir la puerta')) {
-        return '41. Al descender de un automóvil, revisa muy bien el retrovisor para no golpear o derribar a un ciclista que pase cerca (apertura holandesa).';
-      }
-      if (q.includes('banqueta bicicleta') || q.includes('bicicleta en acera')) {
-        return '42. Las bicicletas deben circular por la calle o ciclovía; transitar por las banquetas pone en riesgo directo la integridad de los peatones.';
-      }
-      if (q.includes('multa') || q.includes('infracción') || q.includes('costo') || q.includes('cuánto cuesta')) {
-        return '43. Las multas e infracciones varían según la gravedad de la falta y el municipio; consulta el reglamento de tránsito oficial del Estado de México.';
-      }
-      if (q.includes('accidente grave') || q.includes('choque') || q.includes('emergencia')) {
-        return '44. Ante un accidente vial grave, mantén la calma, verifica si hay lesionados, señaliza el área y llama de inmediato al número de emergencia (911).';
-      }
-      if (q.includes('fuga') || q.includes('atropellamiento y fuga')) {
-        return '45. Huir tras un accidente o atropellamiento es un delito grave que conlleva severas penas legales además de la responsabilidad civil.';
-      }
-      if (q.includes('clima lluvioso') || q.includes('lluvia') || q.includes('piso mojado')) {
-        return '46. Con lluvia reduce la velocidad a la mitad, enciende luces y aumenta la distancia de frenado; el agua reduce la adherencia de las llantas.';
-      }
-      if (q.includes('cecytem') || q.includes('villa victoria escuela')) {
-        return '47. En los alrededores del CECyTEM Plantel Villa Victoria, reduce la velocidad al máximo para cuidar a la comunidad estudiantil y docente.';
-      }
-      if (q.includes('fatiga') || q.includes('sueño al conducir')) {
-        return '48. Si sientes sueño o fatiga al manejar, detente en un lugar seguro a estirar las piernas y descansar al menos 15 minutos antes de seguir.';
-      }
-      if (q.includes('mantenimiento del auto') || q.includes('revisar el carro')) {
-        return '49. Revisa periódicamente frenos, llantas (presión y desgaste), niveles de aceite y luces para evitar fallas mecánicas en plena vía.';
-      }
-      if (q.includes('educación vial') || q.includes('por qué es importante')) {
-        return '50. La educación vial salva vidas; fomenta la empatía, el respeto mutuo y la prudencia para que todos lleguemos seguros a nuestros destinos.';
-      }
-
-      return 'Puedo orientarte sobre señales de tránsito, semáforos, reglas para peatones, ciclistas, conductores y prevención de accidentes (tengo registradas 50 guías temáticas). Prueba con otra pregunta más específica. Para situaciones de emergencia, contacta al 911.';
-    }
-
-    chatForm.addEventListener('submit', event => {
-      event.preventDefault();
-      const question = chatInput.value.trim();
-      if (!question) return;
-      addMessage(question, 'user-message');
-      addMessage(getAnswer(question), 'bot-message');
-      chatInput.value = '';
-      chatInput.focus();
-    });
-
-    document.querySelectorAll('.suggestion').forEach(button => {
-      button.addEventListener('click', () => {
-        chatInput.value = button.dataset.question;
-        chatForm.requestSubmit();
-      });
-    });
-
-    // Quiz interactivo: revisa las respuestas y muestra la puntuación
-    const quizForm = document.getElementById('quizForm');
-    const quizResult = document.getElementById('quizResult');
-
-    quizForm.addEventListener('submit', event => {
-      event.preventDefault();
-      const answers = { q1: 'b', q2: 'a', q3: 'a' };
-      let score = 0;
-      Object.entries(answers).forEach(([question, correctAnswer]) => {
-        const selected = quizForm.querySelector(`input[name="${question}"]:checked`);
-        if (selected && selected.value === correctAnswer) score++;
-      });
-
-      const messages = [
-        'Sigue practicando: vuelve a revisar las secciones de señales y semáforos.',
-        '¡Vas bien! Repasa las reglas para reforzar tus conocimientos.',
-        '¡Muy bien! Ya tienes buenas bases de seguridad vial.',
-        '¡Excelente! Respondiste todo correctamente.'
-      ];
-      quizResult.textContent = `Resultado: ${score} de 3. ${messages[score]}`;
-      quizResult.style.color = score === 3 ? '#16865f' : '#1f5b99';
-    });
-
-    // --- JUEGO DE MEMORAMA VIAL ---
-    const memoryCardsData = [
-      { id: 1, icon: '🛑', name: 'Alto' },
-      { id: 2, icon: '🚦', name: 'Semáforo' },
-      { id: 3, icon: '🚶‍♀️', name: 'Peatón' },
-      { id: 4, icon: '🚲', name: 'Ciclista' },
-      { id: 5, icon: '⚠️', name: 'Precaución' },
-      { id: 6, icon: '🏫', name: 'Zona escolar' }
-    ];
-
-    let cards = [];
-    let flippedCards = [];
-    let matchedPairs = 0;
-    let moves = 0;
-    let canFlip = true;
-
-    const memoryGrid = document.getElementById('memory-grid');
-    const movesDisplay = document.getElementById('memory-moves');
-    const matchesDisplay = document.getElementById('memory-matches');
-    const winMessage = document.getElementById('memory-win-message');
-    const restartBtn = document.getElementById('memory-restart');
-
-    function initMemoryGame() {
-      memoryGrid.innerHTML = '';
-      flippedCards = [];
-      matchedPairs = 0;
-      moves = 0;
-      canFlip = true;
-      movesDisplay.textContent = moves;
-      matchesDisplay.textContent = matchedPairs;
-      winMessage.textContent = '';
-
-      cards = [...memoryCardsData, ...memoryCardsData]
-        .sort(() => Math.random() - 0.5);
-
-      cards.forEach((data) => {
-        const cardEl = document.createElement('div');
-        cardEl.classList.add('memory-card');
-        cardEl.dataset.id = data.id;
-
-        cardEl.innerHTML = `
-          <div class="card-face card-back">🚦</div>
-          <div class="card-face card-front">
-            <span class="icon">${data.icon}</span>
-            <span>${data.name}</span>
-          </div>
-        `;
-
-        cardEl.addEventListener('click', () => flipCard(cardEl));
-        memoryGrid.appendChild(cardEl);
-      });
-    }
-
-    function flipCard(card) {
-      if (!canFlip || card.classList.contains('flipped') || card.classList.contains('matched')) {
-        return;
-      }
-
-      card.classList.add('flipped');
-      flippedCards.push(card);
-
-      if (flippedCards.length === 2) {
-        moves++;
-        movesDisplay.textContent = moves;
-        checkMatch();
-      }
-    }
-
-    function checkMatch() {
-      const [card1, card2] = flippedCards;
-      const isMatch = card1.dataset.id === card2.dataset.id;
-
-      if (isMatch) {
-        card1.classList.add('matched');
-        card2.classList.add('matched');
-        matchedPairs++;
-        matchesDisplay.textContent = matchedPairs;
-        flippedCards = [];
-
-        if (matchedPairs === memoryCardsData.length) {
-          winMessage.textContent = `🎉 ¡Felicidades! Completaste el memorama en ${moves} intentos.`;
+      const multasIniciales = [
+        {
+          id: 1,
+          fecha: "2026-11-12",
+          matricula: "VVT-104-A",
+          tipo: "Leve",
+          infraccion: "Estacionarse en zona restringida frente a plantel",
+          monto: 586.55,
+          corralon: "No amerita corralón",
+          status: "Pendiente"
+        },
+        {
+          id: 2,
+          fecha: "2026-11-18",
+          matricula: "EDX-892-B",
+          tipo: "Grave",
+          infraccion: "Exceder el límite de velocidad en zona escolar",
+          monto: 2346.20,
+          corralon: "Amerita corralón (Depósito vehicular)",
+          status: "Pendiente"
+        },
+        {
+          id: 3,
+          fecha: "2026-11-22",
+          matricula: "MXL-319-C",
+          tipo: "Sanción económica",
+          infraccion: "No portar cinturón de seguridad",
+          monto: 938.48,
+          corralon: "No amerita corralón",
+          status: "Pagada"
         }
-      } else {
-        canFlip = false;
-        setTimeout(() => {
-          card1.classList.remove('flipped');
-          card2.classList.remove('flipped');
-          flippedCards = [];
-          canFlip = true;
-        }, 1000);
+      ];
+
+      let esAdmin = true;
+      let multas = cargarMultasLocales();
+
+      const form = document.getElementById("multaForm");
+      const idInput = document.getElementById("multaId");
+      const fechaInput = document.getElementById("multaFecha");
+      const matriculaInput = document.getElementById("multaMatricula");
+      const tipoInput = document.getElementById("multaTipo");
+      const infraccionInput = document.getElementById("multaInfraccion");
+      const montoInput = document.getElementById("multaMonto");
+      const corralonInput = document.getElementById("multaCorralon");
+      const statusInput = document.getElementById("multaStatus");
+
+      const guardarBtn = document.getElementById("guardarMultaBtn");
+      const cancelarBtn = document.getElementById("cancelarEdicionBtn");
+      const toggleAdminBtn = document.getElementById("toggleAdminBtn");
+      const adminBadge = document.getElementById("adminStatusBadge");
+      const buscarInput = document.getElementById("buscarMatricula");
+      const filtroStatus = document.getElementById("filtroStatus");
+      const limpiarFiltroBtn = document.getElementById("limpiarFiltroBtn");
+      const tbody = document.getElementById("multasTableBody");
+      const feedback = document.getElementById("crudFeedback");
+
+      if (fechaInput && !fechaInput.value) {
+        fechaInput.value = new Date().toISOString().split("T")[0];
       }
-    }
+      if (cancelarBtn) {
+        cancelarBtn.style.display = "none";
+      }
 
-    restartBtn.addEventListener('click', initMemoryGame);
+      function cargarMultasLocales() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(multasIniciales));
+            return [...multasIniciales];
+          }
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : [...multasIniciales];
+        } catch {
+          return [...multasIniciales];
+        }
+      }
 
-    initMemoryGame();
+      function guardarMultasLocales() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(multas));
+        } catch {
+          // Ignorar error de cuota si aplica
+        }
+      }
+
+      function setFeedback(msg, esError = false) {
+        if (!feedback) return;
+        feedback.textContent = msg;
+        feedback.style.color = esError ? "#b91c1c" : "#15803d";
+      }
+
+      async function sincronizarConBD(method, payload = null) {
+        try {
+          const options = {
+            method,
+            headers: { "Content-Type": "application/json" }
+          };
+          if (payload) {
+            options.body = JSON.stringify(payload);
+          }
+          const res = await fetch(API_URL, options);
+          if (!res.ok) return null;
+          return await res.json();
+        } catch {
+          return null;
+        }
+      }
+
+      async function cargarMultasIniciales() {
+        const data = await sincronizarConBD("GET");
+        if (data && Array.isArray(data.multas)) {
+          multas = data.multas;
+          guardarMultasLocales();
+        }
+        renderTabla();
+      }
+
+      function formatearMonto(valor) {
+        const num = Number(valor);
+        if (!Number.isFinite(num) || num <= 0) return "$0.00";
+        return num.toLocaleString("es-MX", { style: "currency", currency: "MXN" });
+      }
+
+      function escaparHTML(texto) {
+        const div = document.createElement("div");
+        div.textContent = texto ?? "";
+        return div.innerHTML;
+      }
+
+      function actualizarEstadoAdminUI() {
+        if (adminBadge) {
+          adminBadge.textContent = esAdmin ? "Modo Administrador: ACTIVO" : "Modo Consulta: SOLO LECTURA";
+          adminBadge.className = esAdmin ? "tag tag-yellow" : "tag tag-blue";
+        }
+        if (toggleAdminBtn) {
+          toggleAdminBtn.textContent = esAdmin ? "Cambiar a Modo Consulta" : "Activar Modo Administrador";
+        }
+        if (form) {
+          form.style.display = esAdmin ? "grid" : "none";
+        }
+        renderTabla();
+      }
+
+      function renderTabla() {
+        if (!tbody) return;
+        const termino = (buscarInput?.value || "").trim().toLowerCase();
+        const estado = filtroStatus?.value || "TODOS";
+
+        const filtradas = multas.filter((m) => {
+          const coincideTexto =
+            !termino ||
+            String(m.matricula || "").toLowerCase().includes(termino) ||
+            String(m.infraccion || "").toLowerCase().includes(termino) ||
+            String(m.tipo || "").toLowerCase().includes(termino);
+
+          const coincideEstado = estado === "TODOS" || m.status === estado;
+          return coincideTexto && coincideEstado;
+        });
+
+        if (filtradas.length === 0) {
+          tbody.innerHTML = `
+            <tr>
+              <td colspan="8">No se encontraron multas con los criterios de consulta actuales.</td>
+            </tr>
+          `;
+          return;
+        }
+
+        tbody.innerHTML = filtradas
+          .map((m) => {
+            const esPagada = m.status === "Pagada";
+            const statusClass = esPagada ? "status-pagada" : "status-pendiente";
+
+            const accionesHtml = esAdmin
+              ? `
+                <div class="crud-controls">
+                  <button type="button" class="btn btn-outline btn-sm btn-editar" data-id="${m.id}">Modificar</button>
+                  <button type="button" class="btn btn-outline btn-sm btn-danger-outline btn-eliminar" data-id="${m.id}">Eliminar</button>
+                </div>
+              `
+              : `<span>Solo consulta</span>`;
+
+            return `
+              <tr>
+                <td>${escaparHTML(m.fecha)}</td>
+                <td><strong>${escaparHTML(m.matricula)}</strong></td>
+                <td>${escaparHTML(m.tipo)}</td>
+                <td>${escaparHTML(m.infraccion)}</td>
+                <td>${formatearMonto(m.monto)}</td>
+                <td>${escaparHTML(m.corralon)}</td>
+                <td><span class="status-pill ${statusClass}">${escaparHTML(m.status)}</span></td>
+                <td>${accionesHtml}</td>
+              </tr>
+            `;
+          })
+          .join("");
+      }
+
+      function resetFormulario() {
+        if (!form) return;
+        form.reset();
+        if (idInput) idInput.value = "";
+        if (fechaInput) fechaInput.value = new Date().toISOString().split("T")[0];
+        if (guardarBtn) guardarBtn.textContent = "Guardar multa en BD";
+        if (cancelarBtn) cancelarBtn.style.display = "none";
+      }
+
+      form?.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (!esAdmin) {
+          setFeedback("Activa el Modo Administrador para insertar o modificar multas.", true);
+          return;
+        }
+
+        const registro = {
+          id: idInput?.value ? Number(idInput.value) : Date.now(),
+          fecha: fechaInput.value,
+          matricula: matriculaInput.value.trim().toUpperCase(),
+          tipo: tipoInput.value,
+          infraccion: infraccionInput.value.trim(),
+          monto: montoInput.value ? Number(montoInput.value) : 0,
+          corralon: corralonInput.value,
+          status: statusInput.value
+        };
+
+        const esEdicion = Boolean(idInput?.value);
+
+        if (esEdicion) {
+          multas = multas.map((item) => (item.id === registro.id ? registro : item));
+          await sincronizarConBD("PUT", registro);
+          setFeedback(`Multa de matrícula ${registro.matricula} actualizada.`);
+        } else {
+          const respBD = await sincronizarConBD("POST", registro);
+          if (respBD && respBD.id) {
+            registro.id = Number(respBD.id);
+          }
+          multas = [registro, ...multas];
+          setFeedback(`Nueva multa registrada para ${registro.matricula}.`);
+        }
+
+        guardarMultasLocales();
+        renderTabla();
+        resetFormulario();
+      });
+
+      tbody?.addEventListener("click", async (e) => {
+        const target = e.target;
+        if (!(target instanceof HTMLElement)) return;
+
+        const id = Number(target.dataset.id);
+        if (!id) return;
+
+        if (target.classList.contains("btn-editar")) {
+          const multa = multas.find((m) => m.id === id);
+          if (!multa) return;
+
+          idInput.value = String(multa.id);
+          fechaInput.value = multa.fecha;
+          matriculaInput.value = multa.matricula;
+          tipoInput.value = multa.tipo;
+          infraccionInput.value = multa.infraccion;
+          montoInput.value = multa.monto ?? "";
+          corralonInput.value = multa.corralon || "No amerita corralón";
+          statusInput.value = multa.status || "Pendiente";
+
+          guardarBtn.textContent = "Actualizar multa";
+          cancelarBtn.style.display = "inline-block";
+          form.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          setFeedback(`Editando multa de matrícula ${multa.matricula}.`);
+        }
+
+        if (target.classList.contains("btn-eliminar")) {
+          if (!esAdmin) {
+            setFeedback("Activa el Modo Administrador para eliminar registros.", true);
+            return;
+          }
+          const confirmar = window.confirm("¿Deseas eliminar este registro de multa?");
+          if (!confirmar) return;
+
+          multas = multas.filter((m) => m.id !== id);
+          await sincronizarConBD("DELETE", { id });
+          guardarMultasLocales();
+          renderTabla();
+          setFeedback("Registro de multa eliminado.");
+        }
+      });
+
+      cancelarBtn?.addEventListener("click", () => {
+        resetFormulario();
+        setFeedback("Edición cancelada.");
+      });
+
+      toggleAdminBtn?.addEventListener("click", () => {
+        esAdmin = !esAdmin;
+        if (!esAdmin) {
+          resetFormulario();
+        }
+        actualizarEstadoAdminUI();
+      });
+
+      buscarInput?.addEventListener("input", renderTabla);
+      filtroStatus?.addEventListener("change", renderTabla);
+      limpiarFiltroBtn?.addEventListener("click", () => {
+        if (buscarInput) buscarInput.value = "";
+        if (filtroStatus) filtroStatus.value = "TODOS";
+        renderTabla();
+        setFeedback("Mostrando todas las multas registradas.");
+      });
+
+      actualizarEstadoAdminUI();
+      cargarMultasIniciales();
+    });
   </script>
+  <script src="js/script.js"></script>
 </body>
 </html>
